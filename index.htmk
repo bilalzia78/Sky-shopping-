@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WatchKaro - Pakistan's No.1 Earning Platform</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
+body{background:#f8fafc;color:#0f172a}
+.header{background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;padding:18px 15px;text-align:center;position:sticky;top:0;z-index:20}
+.header h1{font-size:26px}
+.header p{font-size:12px;opacity:.9}
+.hero{background:#0f172a;color:#fff;padding:25px 15px;text-align:center}
+.hero h2{font-size:26px;line-height:1.3}
+.hero h2 span{color:#22c55e}
+.hero p{font-size:13px;color:#94a3b8;margin-top:8px}
+.stats{display:flex;gap:10px;justify-content:center;margin-top:15px}
+.stats div{background:#1e293b;padding:10px 14px;border-radius:12px}
+.stats b{color:#facc15;font-size:16px}
+.stats span{font-size:11px;color:#94a3b8;display:block}
+.container{max-width:500px;margin:auto;padding:15px;padding-bottom:90px}
+.card{background:#fff;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 4px 20px rgba(0,0,0,.06);border:1px solid #e2e8f0}
+.card h3{font-size:17px;margin-bottom:6px}
+.small{font-size:12px;color:#64748b;line-height:1.6}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid #cbd5e1;margin:7px 0;font-size:15px}
+.btn{width:100%;padding:13px;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;margin-top:10px}
+.btn-green{background:#16a34a;color:#fff}
+.btn-blue{background:#2563eb;color:#fff}
+.btn-yellow{background:#eab308;color:#000}
+.btn-dark{background:#0f172a;color:#fff}
+.btn:disabled{background:#94a3b8}
+.wallet{background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;text-align:center}
+.wallet .pts{font-size:36px;font-weight:800;color:#fef08a}
+.planGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.plan{border:2px solid #e2e8f0;border-radius:16px;padding:14px;text-align:center;position:relative}
+.plan.active{border-color:#16a34a;background:#f0fdf4}
+.plan.popular{border-color:#eab308;background:#fefce8}
+.plan h4{font-size:16px}
+.plan .price{font-size:22px;font-weight:800;color:#16a34a;margin:6px 0}
+.plan ul{list-style:none;font-size:12px;color:#475569;line-height:1.7;text-align:left;margin:8px 0}
+.badge{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#eab308;color:#000;font-size:10px;padding:3px 10px;border-radius:20px;font-weight:700}
+.adBox{background:#000;color:#fff;border-radius:14px;height:230px;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px;font-size:16px;line-height:1.6}
+.progress{height:10px;background:#e2e8f0;border-radius:20px;overflow:hidden;margin:10px 0}
+.progress div{height:100%;background:#16a34a;width:0%}
+.row{display:flex;gap:10px}
+.mini{flex:1;background:#f1f5f9;padding:12px;border-radius:12px;text-align:center}
+.mini b{font-size:17px;display:block}
+.mini span{font-size:11px;color:#64748b}
+table{width:100%;font-size:13px;border-collapse:collapse}
+td,th{padding:8px;border-bottom:1px solid #e2e8f0;text-align:left}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;max-width:500px;margin:auto;border-top:1px solid #e2e8f0;padding:8px;z-index:20}
+.nav button{flex:1;background:none;border:none;font-size:13px;color:#64748b;cursor:pointer}
+.nav button.active{color:#16a34a;font-weight:700}
+.hidden{display:none!important}
+.topBadge{display:inline-block;background:#fef08a;color:#854d0e;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700}
+</style>
+</head>
+<body>
+
+<div class="header">
+<h1>💰 WatchKaro.pk</h1>
+<p>Pakistan's Trusted Earning Platform • 12,500+ Users</p>
+</div>
+
+<div class="container">
+
+<div id="authSec">
+<div class="hero">
+<h2>Ad Dekho, <span>Paisa Kamao</span><br>Roz Rs. 100 Tak</h2>
+<p>100% Real • Easypaisa Withdraw • Roz Payment</p>
+<div class="stats">
+<div><b>12,500+</b><span>Users</span></div>
+<div><b>Rs. 8.5 Lakh</b><span>Paid</span></div>
+<div><b>4.8 ⭐</b><span>Rating</span></div>
+</div>
+</div>
+
+<div class="card">
+<h3>🔐 Login / Free Account Banao</h3>
+<input id="email" placeholder="Email: example@gmail.com">
+<input id="pass" type="password" placeholder="Password">
+<input id="refInput" placeholder="Refer Code (Agar ho to)">
+<button class="btn btn-green" onclick="doSignup()">✨ FREE ACCOUNT BANAO</button>
+<button class="btn btn-blue" onclick="doLogin()">🔑 LOGIN</button>
+<p class="small" style="text-align:center;margin-top:8px">Signup karte hi <b>100 Points (Rs. 10) FREE</b> milenge!</p>
+</div>
+
+<div class="card">
+<h3>💎 Hamare Plans</h3>
+<div class="planGrid">
+<div class="plan"><h4>🆓 FREE</h4><div class="price">Rs. 0</div><ul><li>✅ 10 Ads / Day</li><li>✅ Rs. 10 / Day</li><li>✅ Rs. 300 / Month</li></ul></div>
+<div class="plan popular"><span class="badge">MOST POPULAR</span><h4>⭐ STARTER</h4><div class="price">Rs. 300</div><ul><li>✅ 25 Ads / Day</li><li>✅ Rs. 25 / Day</li><li>✅ Rs. 750 / Month</li></ul></div>
+<div class="plan"><h4>🥈 SILVER</h4><div class="price">Rs. 700</div><ul><li>✅ 50 Ads / Day</li><li>✅ Rs. 50 / Day</li><li>✅ Rs. 1,500 / Month</li></ul></div>
+<div class="plan"><h4>🥇 GOLD</h4><div class="price">Rs. 1,500</div><ul><li>✅ 100 Ads / Day</li><li>✅ Rs. 100 / Day</li><li>✅ Rs. 3,000 / Month</li></ul></div>
+</div>
+</div>
+</div>
+
+<div id="homeSec" class="hidden">
+<div class="card wallet">
+<p>👋 <span id="uEmail"></span> • Plan: <b id="uPlan">FREE</b></p>
+<div class="pts"><span id="pts">0</span> Points</div>
+<p>= Rs. <span id="rs">0</span> • Total Earned Rs. <span id="totalEarn">0</span></p>
+<p style="margin-top:8px"><span class="topBadge" id="todayBadge">Aaj: 0 / 10 Ads</span></p>
+</div>
+
+<div class="row" style="margin-bottom:14px">
+<div class="mini"><b id="todayCount">0</b><span>Aaj Ke Ads</span></div>
+<div class="mini"><b id="refCount">0</b><span>Referrals</span></div>
+<div class="mini"><b id="leftAds">10</b><span>Baki Ads</span></div>
+</div>
+
+<div class="card">
+<h3>📺 Ad Dekho - +10 Points</h3>
+<div class="adBox" id="adBox">Yahan Ad Chalega<br><span style="font-size:13px;color:#94a3b8">Adsterra ka Ad yahan aayega</span></div>
+<div class="progress"><div id="bar"></div></div>
+<p id="timerText" style="text-align:center;font-size:13px">Start dabao, 30 sec Ad dekho</p>
+<button class="btn btn-green" id="watchBtn" onclick="watchAd()">▶️ AD DEKHO - +10 POINTS</button>
+</div>
+
+<div class="card">
+<h3>💎 Plan Upgrade Karo - Zyada Kamao</h3>
+<p class="small">Plan khareedo, Daily Limit barhao. Easypaisa par paisa bhejo, Transaction ID bhejo, Admin 1 ghante me Plan ON kar dega.</p>
+<div class="planGrid" style="margin-top:12px">
+<div class="plan"><h4>STARTER</h4><div class="price">Rs. 300</div><button class="btn btn-green" onclick="buyPlan('STARTER',300)">Buy Starter</button></div>
+<div class="plan"><h4>SILVER</h4><div class="price">Rs. 700</div><button class="btn btn-green" onclick="buyPlan('SILVER',700)">Buy Silver</button></div>
+<div class="plan"><h4>GOLD</h4><div class="price">Rs. 1,500</div><button class="btn btn-green" onclick="buyPlan('GOLD',1500)">Buy Gold</button></div>
+<div class="plan"><h4>FREE</h4><div class="price">Rs. 0</div><button class="btn btn-blue" disabled>Active Hai</button></div>
+</div>
+<div id="buyBox" class="hidden" style="margin-top:12px;background:#fefce8;padding:12px;border-radius:12px">
+<p><b>Plan: <span id="buyPlanName"></span> - Rs. <span id="buyPlanPrice"></span></b></p>
+<p class="small">1. Easypaisa par bhejo: <b>0330-6247133 - Bilal Zia</b><br>2. Transaction ID likho aur Request bhejo</p>
+<input id="trxId" placeholder="Easypaisa Transaction ID likho">
+<button class="btn btn-yellow" onclick="sendPlanRequest()">✅ Request Bhejo</button>
+</div>
+</div>
+
+<div class="card">
+<h3>👥 Refer Karo - Rs. 20 Per Dost</h3>
+<p class="small">Apna Code dost ko do, uske Signup par tumhe 200 Points milenge.</p>
+<div style="display:flex;gap:8px;margin-top:8px"><input id="myRefCode" readonly value="..."><button class="btn btn-blue" style="width:110px;margin:0" onclick="copyRef()">Copy</button></div>
+</div>
+
+<div class="card">
+<h3>💸 Withdraw - Easypaisa / JazzCash</h3>
+<input id="jcNum" placeholder="Easypaisa Number: 0330-6247133">
+<button class="btn btn-yellow" onclick="doWithdraw()">Withdraw Request Bhejo</button>
+<p id="wMsg" class="small"></p>
+<p class="small">Min Rs. 200. Paisa 24 ghante me aayega.</p>
+</div>
+
+<div class="card">
+<h3>🏆 Top Earners</h3>
+<table><tr><th>User</th><th>Plan</th><th>Earned</th></tr><tr><td>ali***@gmail.com</td><td>GOLD</td><td>Rs. 2,850</td></tr><tr><td>fat***@gmail.com</td><td>SILVER</td><td>Rs. 1,420</td></tr><tr><td>bil***@gmail.com</td><td>STARTER</td><td>Rs. 680</td></tr></table>
+</div>
+</div>
+
+<div id="adminSec" class="card hidden">
+<h3>🔐 Admin Panel - Sirf Owner Ke Liye</h3>
+<input id="adminPass" type="password" placeholder="Admin Password">
+<button class="btn btn-dark" onclick="openAdmin()">Admin Khollo</button>
+<div id="adminData" class="hidden">
+<h4 style="margin-top:12px">Plan Requests:</h4><div id="planList"></div>
+<h4 style="margin-top:12px">Withdraw Requests:</h4><div id="withdrawList"></div>
+<button class="btn btn-blue" onclick="loadAdmin()">Refresh Karo</button>
+</div>
+</div>
+
+</div>
+
+<div class="nav" id="bottomNav" style="display:none">
+<button class="active" onclick="showHome()">🏠 Home</button>
+<button onclick="showAdmin()">🔐 Admin</button>
+<button onclick="doLogout()">🚪 Logout</button>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc, updateDoc, addDoc, collection, getDocs, query, where, increment } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+// 👇👇 SIRF YAHAN APNA FIREBASE CONFIG DALO 👇👇
+const firebaseConfig = { apiKey:"APNA_API_KEY_YAHAN_DALO", authDomain:"APNA_PROJECT.firebaseapp.com", projectId:"APNA_PROJECT_ID", storageBucket:"APNA_PROJECT.appspot.com", messagingSenderId:"XXXX", appId:"XXXX" };
+const app=initializeApp(firebaseConfig); const auth=getAuth(app); const db=getFirestore(app);
+let curUser=null, myPoints=0, myTotal=0, todayAds=0, myCode="", myPlan="FREE", selectedPlan="", selectedPrice=0;
+const PLANS={FREE:10,STARTER:25,SILVER:50,GOLD:100};
+const ADMIN_PASS="admin123";
+const JAZZCASH_NUMBER="0330-6247133 - Bilal Zia (Easypaisa)";
+
+function todayKey(){return new Date().toISOString().slice(0,10);}
+function genCode(){return "WK"+Math.floor(1000+Math.random()*9000);}
+window.doSignup=async()=>{
+  try{let e=document.getElementById('email').value,p=document.getElementById('pass').value,ref=document.getElementById('refInput').value.trim();
+  if(!e||p.length<6){alert("Email aur 6 se bara Password likho");return;}
+  let u=await createUserWithEmailAndPassword(auth,e,p); let code=genCode();
+  await setDoc(doc(db,"users",u.user.uid),{email:e,points:100,totalEarned:10,myCode:code,referrals:0,plan:"FREE",lastDate:todayKey(),todayAds:0,created:new Date()});
+  if(ref){let q=query(collection(db,"users"),where("myCode","==",ref)); let s=await getDocs(q); s.forEach(async d=>{await updateDoc(doc(db,"users",d.id),{points:increment(200),totalEarned:increment(20),referrals:increment(1)});});}
+  alert("Mubarak! 100 Points FREE mil gaye!");}catch(err){alert(err.message)}
+};
+window.doLogin=async()=>{try{await signInWithEmailAndPassword(auth,document.getElementById('email').value,document.getElementById('pass').value);}catch(e){alert(e.message)}};
+window.doLogout=async()=>{await signOut(auth); location.reload();};
+onAuthStateChanged(auth,async user=>{if(user){curUser=user;document.getElementById('authSec').classList.add('hidden');document.getElementById('homeSec').classList.remove('hidden');document.getElementById('bottomNav').style.display='flex';document.getElementById('uEmail').innerText=user.email;await loadUser();}});
+async function loadUser(){
+  let snap=await getDoc(doc(db,"users",curUser.uid)); if(!snap.exists())return; let d=snap.data();
+  if(d.lastDate!==todayKey()){await updateDoc(doc(db,"users",curUser.uid),{todayAds:0,lastDate:todayKey()}); d.todayAds=0;}
+  myPoints=d.points||0; myTotal=d.totalEarned||0; todayAds=d.todayAds||0; myCode=d.myCode||""; myPlan=d.plan||"FREE";
+  let limit=PLANS[myPlan]||10;
+  document.getElementById('pts').innerText=myPoints; document.getElementById('rs').innerText=Math.floor(myPoints/10); document.getElementById('totalEarn').innerText=myTotal;
+  document.getElementById('uPlan').innerText=myPlan; document.getElementById('todayCount').innerText=todayAds; document.getElementById('refCount').innerText=d.referrals||0;
+  document.getElementById('leftAds').innerText=Math.max(0,limit-todayAds); document.getElementById('todayBadge').innerText=`Aaj: ${todayAds} / ${limit} Ads • Plan: ${myPlan}`;
+  document.getElementById('myRefCode').value=myCode;
+  if(todayAds>=limit){let b=document.getElementById('watchBtn'); b.disabled=true; b.innerText="Aaj Ka Limit Khatam - Plan Upgrade Karo";}
+}
+window.watchAd=async()=>{
+  let limit=PLANS[myPlan]||10; if(todayAds>=limit){alert("Limit khatam. Plan Upgrade karo.");return;}
+  let btn=document.getElementById('watchBtn'); btn.disabled=true; let sec=30;
+  document.getElementById('adBox').innerHTML="📢 AD CHAL RAHA HAI...<br><br>Adsterra ka Ad yahan chalega<br>Poora dekho";
+  let iv=setInterval(async()=>{document.getElementById('timerText').innerText=sec+" sec baaki..."; document.getElementById('bar').style.width=((30-sec)/30*100)+"%"; sec--;
+  if(sec<0){clearInterval(iv); myPoints+=10; myTotal+=1; todayAds+=1; await updateDoc(doc(db,"users",curUser.uid),{points:myPoints,totalEarned:myTotal,todayAds:todayAds}); await loadUser(); document.getElementById('adBox').innerHTML="✅ +10 Points Mil Gaye 🎉"; document.getElementById('timerText').innerText="10 sec baad dubara"; setTimeout(()=>{btn.disabled=false; document.getElementById('adBox').innerHTML="Yahan Ad Chalega"; document.getElementById('bar').style.width="0%";},10000);}},1000);
+};
+window.buyPlan=(name,price)=>{selectedPlan=name; selectedPrice=price; document.getElementById('buyPlanName').innerText=name; document.getElementById('buyPlanPrice').innerText=price; document.getElementById('buyBox').classList.remove('hidden');};
+window.sendPlanRequest=async()=>{
+  let trx=document.getElementById('trxId').value; if(!trx){alert("Transaction ID likho");return;}
+  await addDoc(collection(db,"planRequests"),{email:curUser.email,plan:selectedPlan,price:selectedPrice,trx:trx,status:"pending",time:new Date()});
+  alert("Request mil gayi! Admin 1 ghante me Plan ON kar dega."); document.getElementById('buyBox').classList.add('hidden');
+};
+window.copyRef=()=>{let i=document.getElementById('myRefCode'); i.select(); document.execCommand('copy'); alert("Code Copy: "+i.value);};
+window.doWithdraw=async()=>{
+  let num=document.getElementById('jcNum').value; let rs=Math.floor(myPoints/10); if(rs<200){alert("Min Rs.200 chahiye. Abhi Rs."+rs);return;} if(!num){alert("Easypaisa Number likho");return;}
+  await addDoc(collection(db,"withdraws"),{email:curUser.email,number:num,points:myPoints,rupees:rs,status:"pending",time:new Date()});
+  await updateDoc(doc(db,"users",curUser.uid),{points:0}); myPoints=0; await loadUser(); document.getElementById('wMsg').innerText="✅ Request mil gayi! 24 ghante me Rs."+rs+" aa jayenge.";
+};
+window.showHome=()=>{document.getElementById('homeSec').classList.remove('hidden'); document.getElementById('adminSec').classList.add('hidden');};
+window.showAdmin=()=>{document.getElementById('homeSec').classList.add('hidden'); document.getElementById('adminSec').classList.remove('hidden');};
+window.openAdmin=()=>{if(document.getElementById('adminPass').value!==ADMIN_PASS){alert("Galat Password");return;} document.getElementById('adminData').classList.remove('hidden'); loadAdmin();};
+window.loadAdmin=async()=>{
+  let p=await getDocs(collection(db,"planRequests")); let h1=""; p.forEach(d=>{let x=d.data(); h1+=`<div style="background:#f1f5f9;padding:10px;border-radius:10px;margin:6px 0"><b>${x.email}</b> - ${x.plan} Rs.${x.price} - TRX:${x.trx} - ${x.status}<br><button onclick="approvePlan('${d.id}','${x.email}','${x.plan}')" style="background:#16a34a;color:#fff;border:none;padding:6px 12px;border-radius:8px;margin-top:6px">Approve Karo</button></div>`;});
+  document.getElementById('planList').innerHTML=h1||"Koi Plan Request nahi";
+  let w=await getDocs(collection(db,"withdraws")); let h2=""; w.forEach(d=>{let x=d.data(); h2+=`<div style="background:#fefce8;padding:10px;border-radius:10px;margin:6px 0"><b>${x.email}</b> - ${x.number} - Rs.${x.rupees} - ${x.status}</div>`;});
+  document.getElementById('withdrawList').innerHTML=h2||"Koi Withdraw nahi";
+};
+window.approvePlan=async(id,email,plan)=>{
+  let q=query(collection(db,"users"),where("email","==",email)); let s=await getDocs(q); s.forEach(async d=>{await updateDoc(doc(db,"users",d.id),{plan:plan});});
+  await updateDoc(doc(db,"planRequests",id),{status:"approved"}); alert("Plan ON ho gaya: "+plan); loadAdmin();
+};
+</script>
+</body>
+</html>

@@ -8,7 +8,7 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
 body{background:#f8fafc;color:#0f172a}
 .header{background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;padding:18px 15px;text-align:center;position:sticky;top:0;z-index:20}
-.header h1{font-size:26px}
+.header h1{font-size:26px} 
 .header p{font-size:12px;opacity:.9}
 .hero{background:#0f172a;color:#fff;padding:25px 15px;text-align:center}
 .hero h2{font-size:26px;line-height:1.3}
